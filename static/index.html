@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>visa-ready-forge</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">VR</span>
+    <div>
+      <h1>visa-ready-forge</h1>
+      <p class="tag">Paste a trip brief. Find out what will stop you at the border.</p>
+    </div>
+  </div>
+  <div class="topactions">
+    <select id="profile" title="Scoring profile"></select>
+    <select id="samplePicker" title="Load a sample brief">
+      <option value="">Load a sample...</option>
+    </select>
+    <button id="analyzeBtn" class="primary">Check the brief</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel briefpanel">
+    <div class="panelhead">
+      <h2>The brief</h2>
+      <button id="clearBtn" class="ghost">Clear</button>
+    </div>
+    <textarea id="brief" spellcheck="false" placeholder="[Trip]
+Title: Spring in Japan
+Departure: 2026-04-10
+Return: 2026-04-24
+
+[Passports]
+Name | Nationality | Passport No | Issued | Expires
+Alex Morgan | US | 512044871 | 2021-06-02 | 2031-06-01
+
+[Destinations]
+Country | Arrive | Depart
+Japan | 2026-04-11 | 2026-04-20
+
+[Documents]
+Insurance: 40000 EUR
+Hotel bookings: yes
+Return ticket: yes"></textarea>
+    <div class="hints">
+      <p>Sections: <code>[Trip]</code> <code>[Passports]</code> <code>[Destinations]</code> <code>[Transit]</code> <code>[Documents]</code> <code>[Notes]</code></p>
+      <p>Everything stays on this machine. No API keys, no network calls.</p>
+    </div>
+  </section>
+
+  <section class="panel resultpanel" id="results">
+    <div class="empty" id="empty">
+      <h2>Nothing checked yet</h2>
+      <p>Load a sample or paste your own brief, then press Check the brief.</p>
+    </div>
+
+    <div id="output" hidden>
+      <div class="scorehead">
+        <div class="gauge">
+          <div class="gaugeinner">
+            <span id="score">0</span>
+            <small>/100</small>
+          </div>
+        </div>
+        <div class="verdictbox">
+          <h2 id="verdictLabel">Ready to travel</h2>
+          <p id="verdictAdvice"></p>
+          <div class="counts" id="counts"></div>
+        </div>
+        <div class="exportbar">
+          <button class="ghost" data-export="markdown">Markdown</button>
+          <button class="ghost" data-export="json">JSON</button>
+          <button class="ghost" data-export="csv">CSV</button>
+          <button class="ghost" data-export="ics">Calendar</button>
+          <button class="ghost" id="saveBtn">Save</button>
+        </div>
+      </div>
+
+      <div class="axes" id="axes"></div>
+
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-tab="findings">Findings</button>
+        <button class="tab" data-tab="fixplan">Fix plan</button>
+        <button class="tab" data-tab="requirements">Visa table</button>
+        <button class="tab" data-tab="deadlines">Deadlines</button>
+        <button class="tab" data-tab="checklist">Checklist</button>
+      </div>
+
+      <div class="tabbody" id="tab-findings"></div>
+      <div class="tabbody" id="tab-fixplan" hidden></div>
+      <div class="tabbody" id="tab-requirements" hidden></div>
+      <div class="tabbody" id="tab-deadlines" hidden></div>
+      <div class="tabbody" id="tab-checklist" hidden></div>
+
+      <footer class="disclaimer">
+        Reference data is a planning snapshot, not legal advice. Confirm every
+        requirement with the official embassy or immigration site before you
+        book anything non-refundable.
+      </footer>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
